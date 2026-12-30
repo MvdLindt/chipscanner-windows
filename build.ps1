@@ -50,14 +50,16 @@ if (Test-Path $zip) { Remove-Item $zip -Force }
 Compress-Archive -Path "$dist\*" -DestinationPath $zip
 Write-Host "Zip klaar: $zip"
 
+$makensisPad = $null
 $makensis = Get-Command makensis -ErrorAction SilentlyContinue
-if (-not $makensis) {
+if ($makensis) { $makensisPad = $makensis.Source }
+if (-not $makensisPad) {
     $kandidaat = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
-    if (Test-Path $kandidaat) { $makensis = Get-Item $kandidaat }
+    if (Test-Path $kandidaat) { $makensisPad = $kandidaat }
 }
-if ($makensis) {
+if ($makensisPad) {
     Write-Host "Installer bouwen met NSIS..."
-    & $makensis.Source "/DSOURCEDIR=$dist" "$root\installer\Chipscanner.nsi"
+    & $makensisPad "/DSOURCEDIR=$dist" "$root\installer\Chipscanner.nsi"
     if ($LASTEXITCODE -ne 0) { throw "Installer bouwen mislukt." }
     $installer = Get-ChildItem "$root\installer\Chipscanner-*-installer.exe" |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
