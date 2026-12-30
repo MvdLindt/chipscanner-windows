@@ -8,7 +8,7 @@
     <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Chipscanner</AssemblyName>
     <RootNamespace>Chipscanner</RootNamespace>
-    <Version>1.4.4</Version>
+    <Version>1.4.5</Version>
     <DebugType>none</DebugType>
   </PropertyGroup>
   <ItemGroup>

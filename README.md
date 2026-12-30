@@ -15,9 +15,10 @@ menu Help, Handleiding.
 Ga naar [Releases](https://github.com/MvdLindt/chipscanner-windows/releases)
 en download de nieuwste versie:
 
-- `Chipscanner-1.4.4-installer.exe` — installer met snelkoppelingen op
-  het bureaublad en in het startmenu. Aanbevolen.
-- `Chipscanner-Windows-1.4.4.zip` — losse bestanden. Pak de zip uit en
+- `Chipscanner-1.4.5-installer.exe` — installer met snelkoppelingen op
+  het bureaublad en in het startmenu. Aanbevolen. Dezelfde installer
+  staat er ook als `Chipscanner-installer.exe` met vaste naam.
+- `Chipscanner-Windows-1.4.5.zip` — losse bestanden. Pak de zip uit en
   start `Chipscanner.exe`. De bestanden `ChipscannerStem32.exe` en de
   mappen `tessdata`, `x64` en `x86` moeten naast `Chipscanner.exe`
   blijven staan.
@@ -116,6 +117,6 @@ dagelijks gebruikt voor zijn katten Mila en Luna.
 
 Downloadpagina met uitleg: https://mvdl.nl/chipscanner/
 
-Vragen of tips? Mail naar marcel@mvdl.nl. Het programma is gratis.
+Vragen of tips? Mail naar chipscanner@mvdl.nl. Het programma is gratis.
 Een donatie is welkom, maar niet verplicht; mail mij als je iets wilt
 geven.

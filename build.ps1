@@ -4,7 +4,7 @@
 # Program Files (x86)\NSIS).
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
-$version = "1.4.4"
+$version = "1.4.5"
 
 # Nederlands OCR-taalbestand ophalen als het er nog niet is.
 $tessdata = Join-Path $root "src\Chipscanner\tessdata"
@@ -65,7 +65,11 @@ if ($makensisPad) {
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if ($installer) {
         Move-Item $installer.FullName (Join-Path $root "dist") -Force
-        Write-Host "Installer klaar in dist."
+        # Vaste naam erbij, zodat de downloadlink op mvdl.nl nooit hoeft
+        # te veranderen: releases/latest/download/Chipscanner-installer.exe
+        Copy-Item (Join-Path $root "dist\$($installer.Name)") `
+            (Join-Path $root "dist\Chipscanner-installer.exe") -Force
+        Write-Host "Installer klaar in dist, ook als Chipscanner-installer.exe."
     }
 } else {
     Write-Host "NSIS niet gevonden, installer overgeslagen. De zip is wel klaar."

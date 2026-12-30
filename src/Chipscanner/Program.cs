@@ -52,7 +52,7 @@ internal sealed class MainForm : Form
 
     public MainForm()
     {
-        Text = "Chipscanner versie 1.4.4";
+        Text = "Chipscanner versie 1.4.5";
         Width = 900;
         Height = 600;
         WindowState = FormWindowState.Maximized;
@@ -159,19 +159,25 @@ internal sealed class MainForm : Form
         manual.Click += (_, _) => ShowManual();
         var checkUpdates = new ToolStripMenuItem("Controleren op &updates...");
         checkUpdates.Click += async (_, _) => await CheckForUpdatesAsync(manual: true);
+        var mailMaker = new ToolStripMenuItem("&Mail de maker...");
+        mailMaker.Click += (_, _) => System.Diagnostics.Process.Start(
+            new System.Diagnostics.ProcessStartInfo(
+                "mailto:chipscanner@mvdl.nl?subject=Chipscanner%20versie%20" + CurrentVersion)
+            { UseShellExecute = true });
         var about = new ToolStripMenuItem("&Over Chipscanner");
         about.Click += (_, _) => MessageBox.Show(this,
-            "Chipscanner versie 1.4.4.\n\n" +
+            "Chipscanner versie 1.4.5.\n\n" +
             "Leest het chipnummer van een dier met een chipreader die als toetsenbord werkt " +
             "(dongle, USB of Bluetooth) en toont en spreekt de naam van het dier.\n\n" +
             "Alle gegevens blijven op deze pc, in de map AppData, Chipscanner. " +
             "Er wordt niets naar internet gestuurd, behalve de updatecontrole bij GitHub als je die gebruikt.\n\n" +
             "Gemaakt door Marcel van de Lindt. Het programma is gratis. " +
-            "Vragen of tips? Mail naar marcel@mvdl.nl. " +
+            "Vragen of tips? Mail naar chipscanner@mvdl.nl. " +
             "Een donatie is welkom, maar niet verplicht; mail mij als je iets wilt geven.",
             "Over Chipscanner", MessageBoxButtons.OK, MessageBoxIcon.Information);
         help.DropDownItems.Add(manual);
         help.DropDownItems.Add(checkUpdates);
+        help.DropDownItems.Add(mailMaker);
         help.DropDownItems.Add(about);
         menu.Items.Add(help);
 
@@ -1240,7 +1246,7 @@ internal sealed class MainForm : Form
     private void ShowManual()
     {
         const string tekst =
-            "HANDLEIDING CHIPSCANNER 1.4.4\r\n" +
+            "HANDLEIDING CHIPSCANNER 1.4.5\r\n" +
             "============================\r\n\r\n" +
             "Wat doet Chipscanner?\r\n" +
             "Chipscanner leest het chipnummer van een dier en toont groot op het scherm welk dier het is. " +
@@ -1312,7 +1318,7 @@ internal sealed class MainForm : Form
             "- Hoor je toetsaanslagen van NVDA tijdens een dump, zet dan in NVDA het uitspreken van getypte tekens uit.\r\n\r\n" +
             "Maker en contact\r\n" +
             "Chipscanner is gemaakt door Marcel van de Lindt en is gratis. " +
-            "Vragen of tips? Mail naar marcel@mvdl.nl. " +
+            "Vragen of tips? Mail naar chipscanner@mvdl.nl. " +
             "Een donatie is welkom, maar niet verplicht; mail mij als je iets wilt geven.";
         using var form = new Form
         {
@@ -1557,7 +1563,7 @@ internal sealed class MainForm : Form
     }
 
     // ---------- Updates ----------
-    private const string CurrentVersion = "1.4.4";
+    private const string CurrentVersion = "1.4.5";
     private const string UpdateRepo = "MvdLindt/chipscanner-windows";
 
     private async Task CheckForUpdatesAsync(bool manual)
@@ -1575,8 +1581,6 @@ internal sealed class MainForm : Form
             File.WriteAllText(stampPath, DateTime.Now.ToString("o"));
             using var doc = JsonDocument.Parse(json);
             var tag = doc.RootElement.GetProperty("tag_name").GetString() ?? "";
-            var page = doc.RootElement.TryGetProperty("html_url", out var urlElement)
-                ? urlElement.GetString() ?? "" : "";
             var latestText = tag.TrimStart('v', 'V');
             if (Version.TryParse(latestText, out var latest) &&
                 Version.TryParse(CurrentVersion, out var current) && latest > current)
@@ -1587,9 +1591,10 @@ internal sealed class MainForm : Form
                     " (je hebt " + CurrentVersion + ").\n\n" +
                     "De downloadpagina openen? Je dieren en gegevens blijven bij installeren gewoon staan.",
                     "Update beschikbaar", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
-                if (answer == DialogResult.Yes && page.Length > 0)
+                if (answer == DialogResult.Yes)
                     System.Diagnostics.Process.Start(
-                        new System.Diagnostics.ProcessStartInfo(page) { UseShellExecute = true });
+                        new System.Diagnostics.ProcessStartInfo(
+                            "https://mvdl.nl/chipscanner/") { UseShellExecute = true });
             }
             else if (manual)
             {

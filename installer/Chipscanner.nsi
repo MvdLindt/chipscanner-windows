@@ -6,7 +6,7 @@
 Unicode True
 RequestExecutionLevel admin
 Name "Chipscanner"
-OutFile "Chipscanner-1.4.4-installer.exe"
+OutFile "Chipscanner-1.4.5-installer.exe"
 InstallDir "$PROGRAMFILES64\Chipscanner"
 InstallDirRegKey HKLM "Software\Chipscanner" "InstallDir"
 SetCompressor /SOLID lzma
@@ -33,7 +33,7 @@ Section "Chipscanner (verplicht)" SecProgramma
   WriteUninstaller "$INSTDIR\Verwijder Chipscanner.exe"
   WriteRegStr HKLM "Software\Chipscanner" "InstallDir" "$INSTDIR"
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Chipscanner" "DisplayName" "Chipscanner"
-  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Chipscanner" "DisplayVersion" "1.4.4"
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Chipscanner" "DisplayVersion" "1.4.5"
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Chipscanner" "Publisher" "Marcel van de Lindt"
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Chipscanner" "UninstallString" "$INSTDIR\Verwijder Chipscanner.exe"
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Chipscanner" "DisplayIcon" "$INSTDIR\Chipscanner.exe"
